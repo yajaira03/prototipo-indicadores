@@ -45,7 +45,7 @@ class ModulosController extends Controller
         $modulos = Modulos::create($request-> all());
         
 
-        return redirect()->route('admin.modulo.index')->with('info', 'El módulo se creó con éxito');
+        return redirect()->route('admin.modulo.index');
     }
 
     /**
@@ -65,11 +65,11 @@ class ModulosController extends Controller
      * @param  \App\Models\Modulos  $modulos
      * @return \Illuminate\Http\Response
      */
-    public function edit(Modulos $modulos)
+    public function edit(Modulos $modulo)
     {
         //dd($modulos);
         return view('admin.modulo.edit',['modulo' =>
-        $modulos]);
+        $modulo]);
 
     }
 
@@ -80,15 +80,13 @@ class ModulosController extends Controller
      * @param  \App\Models\Modulos  $modulos
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Modulos $modulos)
+    public function update(Request $request, $id)
     {
-        $request->validate([
-            'Nombre' => "required|unique:modulos,Nombre,$modulo->id",
-            'Descripcion'=> 'required',
-        ]);
+        $modulos = Modulos::find($id);
         $modulos->update($request->all());
 
-        return redirect()->route('admin.modulo.edit', $modulo)->with('info', 'El módulo se actualizó con éxito');
+        return redirect()->route('admin.modulo.index');
+       
     }
 
     /**
@@ -97,11 +95,12 @@ class ModulosController extends Controller
      * @param  \App\Models\Modulos  $modulos
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Modulos $modulos)
+    public function destroy($id)
     {
-        
+        $modulos = Modulos::find($id);
         $modulos->delete();
-        
+
         return redirect()->route('admin.modulo.index');
+        
     }
 }

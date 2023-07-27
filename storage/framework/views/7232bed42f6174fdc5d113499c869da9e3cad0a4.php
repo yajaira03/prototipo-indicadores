@@ -3,34 +3,37 @@
 <?php $__env->startSection('title', 'MAXXNET'); ?>
 
 <?php $__env->startSection('content_header'); ?>
-    <h1>Lista de permisos</h1>
+    <h1>Editar permiso</h1>
 <?php $__env->stopSection(); ?>
 <?php $__env->startSection('content'); ?>
-<div class="row">
-    <div class="col-lg-12 margin-tb">
-        <div class="pull-left">
-            <h2>Editar permisos</h2>
-        </div>
-        <div class="pull-right">
-            <a class="btn btn-primary" href="<?php echo e(route('admin.permiso.index')); ?>">Regresar</a>
+    <div class="card">
+        <div class="card-body">
+            <?php echo Form::model($permiso, ['route' => ['admin.permiso.update', $permiso], 'method' => 'PUT' ]); ?>
+
+                <div class="form-group">
+                    <?php echo Form::label('Descripcion', 'Descripcion'); ?>
+
+                    <?php echo Form::text('Descripcion', null, ['class' => 'form-control', 'placeholder' => 'Ingrese la descripción']); ?>
+
+
+                    <?php $__errorArgs = ['Descripcion'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+                      <span class="text-danger"><?php echo e($message); ?></span>  
+                    <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                </div>
+
+                <?php echo Form::submit('Actualizar permiso', ['class'=> 'btn btn-primary']); ?>
+
+
+            <?php echo Form:: close(); ?>
+
         </div>
     </div>
-</div>
-<form action="<?php echo e(route('admin.permiso.update',$permisos->id)); ?>" method="POST">
-    <?php echo csrf_field(); ?>
-    <?php echo method_field('PUT'); ?>
-        <div class="row">
-        <div class="col-xs-8 col-md-8" style="margin: 0 auto; float: none;">
-            <div class="form-group">
-                <strong>Descripcion</strong>
-                <input type="text" name="description" class="form-control">
-            </div>
-        </div>
-        </div>
-        <div class="col-xs-12 col-md-12 text-center">
-            <button type="submit" class="btn btn-primary">Guardar</button>
-        </div> 
-  </div>
-</form>    
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('adminlte::page', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\xampp\htdocs\maxxnet\resources\views/admin/permiso/edit.blade.php ENDPATH**/ ?>

@@ -316,7 +316,7 @@ return [
         ],
         [
             'text' => 'Usuarios',
-            'url'  => 'admin/settings',
+            'route'  => 'admin.usuarios.index',
             'icon' => 'fas fa-fw fa-user',
         ],
         [

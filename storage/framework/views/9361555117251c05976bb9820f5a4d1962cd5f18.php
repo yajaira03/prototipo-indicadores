@@ -11,7 +11,8 @@
     <div class="card-header">
         <a class="btn btn-secondary" href="<?php echo e(route('admin.modulo.create')); ?>">Agregar módulos</a>
     </div>
-     <div class="card-body">
+
+    <div class="card-body">
         <table class="table table-striped">
             <thead>
                 <tr>

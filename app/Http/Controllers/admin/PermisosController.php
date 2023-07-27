@@ -42,10 +42,10 @@ class PermisosController extends Controller
             
         ]);
 
-        $permisos = Permisos::create($request-> all());
+       Permisos::create($request->all());
         
 
-        return redirect()->route('admin.permiso.index')->with('info', 'El permiso se creó con éxito');
+        return redirect()->route('admin.permiso.index');
     }
 
     /**
@@ -65,9 +65,10 @@ class PermisosController extends Controller
      * @param  \App\Models\Permisos  $permisos
      * @return \Illuminate\Http\Response
      */
-    public function edit(Permisos $permisos)
+    public function edit(Permisos $permiso)
     {
-        return view('admin.permiso.edit');
+        return view('admin.permiso.edit',['permiso' =>
+        $permiso]);
     }
 
     /**
@@ -77,9 +78,12 @@ class PermisosController extends Controller
      * @param  \App\Models\Permisos  $permisos
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Permisos $permisos)
+    public function update(Request $request, $id)
     {
-        //
+        $permisos = Permisos::find($id);
+        $permisos->update($request->all());
+
+        return redirect()->route('admin.permiso.index');
     }
 
     /**
@@ -88,8 +92,11 @@ class PermisosController extends Controller
      * @param  \App\Models\Permisos  $permisos
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Permisos $permisos)
+    public function destroy($id)
     {
-        //
+        $permisos = Permisos::find($id);
+        $permisos->delete();
+
+        return redirect()->route('admin.permiso.index');
     }
 }

@@ -10,6 +10,8 @@
     <div class="card-header">
         <a class="btn btn-secondary" href="<?php echo e(route('admin.permiso.create')); ?>">Agregar permisos</a>
     </div>
+    <br />
+  
      <div class="card-body">
         <table class="table table-striped">
             <thead>
@@ -27,13 +29,12 @@
                     <td><?php echo e($permisos->id); ?></td>
                     <td><?php echo e($permisos->description); ?></td>
                     <td width="10px">
-                        <a class="btn btn-primary btn-sm" href="<?php echo e(route('admin.permiso.edit', $permisos)); ?>">Editar</a>
+                        <a class="btn btn-primary btn-sm" href="<?php echo e(route('admin.permiso.edit', $permisos->id)); ?>">Editar</a>
                       </td>
                       <td width="10px">
-                        <form action="<?php echo e(route('admin.permiso.destroy', $permisos)); ?>" method="POST">
+                        <form action="<?php echo e(route('admin.permiso.destroy', $permisos->id)); ?>" method="POST">
                             <?php echo csrf_field(); ?>
                             <?php echo method_field('DELETE'); ?>
-
                             <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
                         </form>
                       </td>
