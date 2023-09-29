@@ -1,7 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\HomeController;
+use App\Http\Controllers\UserController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -18,5 +19,13 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Auth::routes();
-Route::get('',[HomeController::class, 'index'])->name('admin.home');
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::group(['middleware' => 'auth'], function() {
+   Route::resource('users', UserController::class);
+   Route::resource('permissions', App\Http\Controllers\PermissionController::class);
+   Route::resource('roles', App\Http\Controllers\RoleController::class);
+   Route::resource('modulo', App\Http\Controllers\ModulosController::class);
+   Route::resource('unidades', App\Http\Controllers\UnidadController::class);
+   Route::resource('indicadores', App\Http\Controllers\IndicadorController::class);
+   Route::resource('indicadores_items', App\Http\Controllers\IndicadoresItemController::class);
+});

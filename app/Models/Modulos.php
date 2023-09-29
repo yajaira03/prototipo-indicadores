@@ -14,7 +14,7 @@ class Modulos extends Model
     public $timestamps= false;
     protected $fillable= [
         'id',
-        'Nombre',
-        'Descripcion',
+        'nombre',
+        'descripcion',
     ];
 }
