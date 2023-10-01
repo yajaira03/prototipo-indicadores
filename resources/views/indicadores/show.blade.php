@@ -1,6 +1,7 @@
 @extends('layouts.main', ['activePage' => 'dashboard', 'titlePage' => __('Dashboard')])
 
 @section('content')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <div class="content">
         <div class="container-fluid">
             <div class="row">
@@ -44,22 +45,55 @@
                                     </div>
                                 </form>
                                 <div class="col-md-12">
+                                    <h3 class="ml-2 mt-4">Sumtoria de indicadores</h3>
+                                    <div class="card-chart" style="max-width: 900px;text-align: center;margin: auto;">
+                                        <h4 class="text-center">Consolidado del indicador: {{$indicador->nombre}}</h4>
+                                        <p>
+                                            <strong>Promedio: </strong> {{ $indicador->average() }} <br>
+                                        </p>
+                                        <canvas id="barChart-resume" width="900" height="500"></canvas>
+                                        <script>
+                                            ( () => {
+                                                // Sample data (replace this with your actual data)
+                                                let xLabels = "{{ $indicador->getDatesAsString()}}".split(',');
+                                                let yValues = "{{ $indicador->getValuesAsString()}}".split(',');
+
+                                                // Get the canvas element
+                                                let ctx = document.getElementById("barChart-resume").getContext('2d');
+
+                                                // Create the bar chart
+                                                let barChart = new Chart(ctx, {
+                                                    type: 'line',
+                                                    data: {
+                                                        labels: xLabels,
+                                                        datasets: [{
+                                                            label: "Valores",
+                                                            data: yValues,
+                                                            backgroundColor: '#DB1850', // Color for bars
+                                                        }]
+                                                    },
+                                                });
+                                            } )();
+
+                                        </script>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
                                     <h3 class="ml-2 mt-4">Resumen de indicadores por usuario</h3>
-                                    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
                                     <div class="indicadores">
-                                        @foreach($indicadores as $key => $indicador)
+                                        @foreach($indicadores as $key => $ind)
                                             <div class="card-chart">
-                                                <h4 class="text-center">Resultados de {{ $indicador['user']->name }}</h4>
+                                                <h4 class="text-center">Resultados de {{ $ind['user']->name }}</h4>
                                                 <p>
-                                                    <strong>Suma: </strong> {{ number_format($indicador['total'], 2) }} <br>
-                                                    <strong>Promedio: </strong> {{ number_format($indicador['average'], 2) }} <br>
+                                                    <strong>Suma: </strong> {{ number_format($ind['total'], 2) }} <br>
+                                                    <strong>Promedio: </strong> {{ number_format($ind['average'], 2) }} <br>
                                                 </p>
                                                 <canvas id="barChart{{ $key }}" width="400" height="400"></canvas>
                                                 <script>
                                                     ( () => {
                                                         // Sample data (replace this with your actual data)
-                                                        let xLabels = "{{ $indicador['dates'] }}".split(',');
-                                                        let yValues = "{{ $indicador['values'] }}".split(',');
+                                                        let xLabels = "{{ $ind['dates'] }}".split(',');
+                                                        let yValues = "{{ $ind['values'] }}".split(',');
 
                                                         // Get the canvas element
                                                         let ctx = document.getElementById("barChart{{ $key }}").getContext('2d');
@@ -82,8 +116,6 @@
                                             </div>
                                         @endforeach
                                     </div>
-
-
                                 </div>
                             </div> <!-- card > row -->
                         </div>
