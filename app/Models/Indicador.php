@@ -51,6 +51,7 @@ class Indicador extends Model
             $endDate = Carbon::createFromFormat('d-m-Y', $endDate)->format('Y-m-d');
             $query->whereBetween('fecha', [$startDate, $endDate]);
         }
+        $query->where('indicador_id', $this->id);
 
         return $query;
 
@@ -104,5 +105,24 @@ class Indicador extends Model
             $items->where('user_id', $user_id);
         }
         return $items->get();
+    }
+
+    public function sumatoryByDates($dates = false)
+    {
+        $sql = "SELECT SUM(valor) as sumatory, fecha FROM indicador_items WHERE indicador_id = {$this->id} GROUP BY fecha ORDER BY fecha ASC";
+        $result = \DB::select($sql);
+        $values = [];
+        foreach ($result as $record) {
+            $values[$record->fecha] = $record->sumatory;
+        }
+
+        if ($dates) {
+            $items = array_values($values);
+        } else {
+            $items = array_keys($values);
+        }
+
+        return implode(',', $items);
+
     }
 }

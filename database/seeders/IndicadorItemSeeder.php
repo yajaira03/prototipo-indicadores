@@ -14,6 +14,6 @@ class IndicadorItemSeeder extends Seeder
      */
     public function run()
     {
-        IndicadorItem::factory(100)->create();
+        IndicadorItem::factory(500)->create();
     }
 }

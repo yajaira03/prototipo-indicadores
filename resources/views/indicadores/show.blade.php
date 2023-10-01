@@ -55,8 +55,8 @@
                                         <script>
                                             ( () => {
                                                 // Sample data (replace this with your actual data)
-                                                let xLabels = "{{ $indicador->getDatesAsString()}}".split(',');
-                                                let yValues = "{{ $indicador->getValuesAsString()}}".split(',');
+                                                let xLabels = "{{ $indicador->sumatoryByDates()}}".split(',');
+                                                let yValues = "{{ $indicador->sumatoryByDates(true)}}".split(',');
 
                                                 // Get the canvas element
                                                 let ctx = document.getElementById("barChart-resume").getContext('2d');
@@ -67,7 +67,7 @@
                                                     data: {
                                                         labels: xLabels,
                                                         datasets: [{
-                                                            label: "Valores",
+                                                            label: "{{ $indicador->nombre }}",
                                                             data: yValues,
                                                             backgroundColor: '#DB1850', // Color for bars
                                                         }]
