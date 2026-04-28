@@ -24,7 +24,7 @@
             <p>Usuarios</p>
         </a>
       </li>
-      @endcan
+       @endcan
       @can('modulos_index')
       <li class="nav-item{{ $activePage == 'modulos' ? ' active' : '' }}">
         <a class="nav-link" href="{{ route('modulo.index') }}">

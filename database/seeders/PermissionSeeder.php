@@ -27,11 +27,7 @@ class PermissionSeeder extends Seeder
             'role_create',
             'role_show',
             'role_edit',
-            'role_destromodulos
-            modulos
-            modulos
-            modulos
-            modulosy',
+            'role_destroy',
 
             'user_index',
             'user_create',

@@ -14,6 +14,7 @@ class IndicadorController extends Controller
     {
         abort_if(Gate::denies('indicadores_index'), 403);
         $indicadores = Indicador::paginate(10);
+       // $indicadores = Indicador::with('user')->paginate(10);
         return view('indicadores.index', compact('indicadores'));
     }
 
